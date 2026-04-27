@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>КР №2 — WebGL · Лiтера З · освiтлення + текстура</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="header-badge">
+      <span class="dot"></span>
+      Комп'ютерна графiка та мультимедiа
+    </div>
+    <h1>Контрольна робота №2</h1>
+    <p>Лiтера «З» · текстура · модель освiтлення Фонга · ambient + diffuse + specular</p>
+  </header>
+
+  <main class="app-wrap">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-number">З</div>
+        <h2>
+          3D лiтера «З» · процедурна текстура · освiтлення Фонга ·
+          рухоме точкове джерело · пульсацiя mix текстури
+        </h2>
+      </div>
+
+      <div class="card-body">
+
+        <div class="controls">
+
+          <div class="control-group">
+            <span class="control-label">ka (ambient)</span>
+            <input type="range" id="ctrl-ka" min="0" max="0.5" step="0.01" value="0.18" />
+            <span class="slider-val" id="val-ka">0.18</span>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">kd (diffuse)</span>
+            <input type="range" id="ctrl-kd" min="0" max="1" step="0.01" value="0.75" />
+            <span class="slider-val" id="val-kd">0.75</span>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">n (shininess)</span>
+            <input type="range" id="ctrl-shine" min="1" max="128" step="1" value="48" />
+            <span class="slider-val" id="val-shine">48</span>
+          </div>
+
+        </div>
+
+        <canvas id="main-canvas" width="912" height="520"></canvas>
+
+      </div>
+
+      <div class="status-bar">
+        <span>
+          <span class="status-dot"></span>
+          I = ka·Ia + kd·Il·max(0,n·l) + ks·Il·max(0,e·r)^n · texture2D mix
+        </span>
+        <span id="status-info">--</span>
+      </div>
+    </div>
+  </main>
+
+  <footer>webgl · phong · texture · letter З · КПI iм. Iгоря Сiкорського · IП-01</footer>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
